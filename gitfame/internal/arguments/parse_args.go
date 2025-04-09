@@ -14,7 +14,7 @@ import (
 
 	flag "github.com/spf13/pflag"
 
-	. "gitlab.com/slon/shad-go/gitfame/configs"
+	"gitlab.com/slon/shad-go/gitfame/configs"
 )
 
 type Args struct {
@@ -38,8 +38,8 @@ type LanguageExtension struct {
 
 func getAllowedValues() (map[string][]string, error) {
 	var languageExtensions []LanguageExtension
-	if err := json.Unmarshal(Config, &languageExtensions); err != nil {
-		return nil, fmt.Errorf("Failed to parse language extensions: %v", err)
+	if err := json.Unmarshal(configs.Config, &languageExtensions); err != nil {
+		return nil, fmt.Errorf("failed to parse language extensions: %v", err)
 	}
 	var languages []string
 	for _, lang := range languageExtensions {
@@ -80,34 +80,34 @@ func validateArgs(args *Args) error {
 	}
 
 	if !slices.Contains(allowedValues["orderBy"], args.OrderBy) {
-		return fmt.Errorf("Invalid --order-by value, allowed values are: lines, commits, files")
+		return fmt.Errorf("invalid --order-by value, allowed values are: lines, commits, files")
 	}
 	if !slices.Contains(allowedValues["format"], args.Format) {
-		return fmt.Errorf("Invalid --format value, allowed values are: tabular, csv, json, json-lines")
+		return fmt.Errorf("invalid --format value, allowed values are: tabular, csv, json, json-lines")
 	}
 	if !isGitRepo(args.Repository) {
-		return fmt.Errorf("Invalid --repository value, either not a Git repo or not a valid path")
+		return fmt.Errorf("invalid --repository value, either not a Git repo or not a valid path")
 	}
 	if !isValidCommit(args.Revision, args.Repository) {
-		return fmt.Errorf("Invalid --revision value, not a commit")
+		return fmt.Errorf("invalid --revision value, not a commit")
 	}
 	for _, lang := range args.Languages {
 		if !slices.Contains(allowedValues["languages"], lang) {
-			fmt.Fprintf(os.Stderr, "Invalid --languages value, language %s is not present", lang)
+			fmt.Fprintf(os.Stderr, "invalid --languages value, language %s is not present", lang)
 		}
 	}
 	for _, pattern := range args.Exclude {
 		if !isValidPattern(pattern) {
-			return fmt.Errorf("Invalid --exclude value, pattern %s is incorrect", pattern)
+			return fmt.Errorf("invalid --exclude value, pattern %s is incorrect", pattern)
 		}
 	}
 	for _, pattern := range args.RestrictTo {
 		if !isValidPattern(pattern) {
-			return fmt.Errorf("Invalid --restrict-to value, pattern %s is incorrect", pattern)
+			return fmt.Errorf("invalid --restrict-to value, pattern %s is incorrect", pattern)
 		}
 	}
 	if args.Parallel <= 0 {
-		return fmt.Errorf("Invalid --parallel value, it must be positive")
+		return fmt.Errorf("invalid --parallel value, it must be positive")
 	}
 
 	return nil
@@ -115,8 +115,8 @@ func validateArgs(args *Args) error {
 
 func GetLanguageExtensions(languages []string) ([]string, error) {
 	var config []LanguageExtension
-	if err := json.Unmarshal(Config, &config); err != nil {
-		return nil, fmt.Errorf("Failed to parse language extensions: %v", err)
+	if err := json.Unmarshal(configs.Config, &config); err != nil {
+		return nil, fmt.Errorf("failed to parse language extensions: %v", err)
 	}
 
 	langMap := make(map[string][]string)

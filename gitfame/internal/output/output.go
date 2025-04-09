@@ -30,9 +30,9 @@ func Tabular(authors []git.AuthorInfo) {
 
 func CSV(authors []git.AuthorInfo) {
 	w := csv.NewWriter(os.Stdout)
-	w.Write([]string{"Name", "Lines", "Commits", "Files"})
+	_ = w.Write([]string{"Name", "Lines", "Commits", "Files"})
 	for _, author := range authors {
-		w.Write([]string{
+		_ = w.Write([]string{
 			author.Name,
 			fmt.Sprint(author.Lines),
 			fmt.Sprint(author.Commits),

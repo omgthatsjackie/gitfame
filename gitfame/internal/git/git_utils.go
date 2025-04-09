@@ -146,7 +146,7 @@ func getLastCommit(file, repo, revision string) (string, error) {
 
 	err := cmd.Run()
 	if err != nil {
-		return "", fmt.Errorf("Failed to get last commit for file %s: %v", file, err)
+		return "", fmt.Errorf("failed to get last commit for file %s: %v", file, err)
 	}
 
 	return strings.TrimSpace(stdout.String()), nil
@@ -165,7 +165,7 @@ func getCommitAuthor(repo, commit string, useCommitter bool) (string, error) {
 
 	err := cmd.Run()
 	if err != nil {
-		return "", fmt.Errorf("Failed to get author of commit %s: %v", commit, err)
+		return "", fmt.Errorf("failed to get author of commit %s: %v", commit, err)
 	}
 
 	return strings.TrimSpace(stdout.String()), nil
@@ -205,7 +205,7 @@ func GetRepoFiles(repo, revision string) ([]string, error) {
 
 	err := cmd.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Failed to get repo files: %v", err)
+		return nil, fmt.Errorf("failed to get repo files: %v", err)
 	}
 
 	scanner := bufio.NewScanner(&stdout)
@@ -252,7 +252,7 @@ func HandleFile(file string, args *arguments.Args, stats map[string]*AuthorStats
 
 	err := cmd.Run()
 	if err != nil {
-		return fmt.Errorf("Failed to process file %s: %v", file, err)
+		return fmt.Errorf("failed to process file %s: %v", file, err)
 	}
 
 	scanner := bufio.NewScanner(&stdout)
